@@ -1,46 +1,43 @@
 @extends('layouts.app')
 
-@section('title', 'Dashboard')
+@section('title', 'Overview')
 
 @section('content')
-    <div class="row g-4">
+    <div class="row g-4 mb-5">
         <div class="col-md-3">
-            <div class="stat-card">
-                <div class="stat-title">TOTAL EMPLOYEES</div>
-                <div class="stat-value">{{ $stats['total_employees'] ?? 0 }}</div>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="stat-card">
-                <div class="stat-title">TOTAL EQUIPMENT</div>
-                <div class="stat-value">{{ $stats['total_equipment'] ?? 0 }}</div>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="stat-card">
-                <div class="stat-title">PENDING REQUESTS</div>
-                <div class="stat-value text-warning">{{ $stats['pending_requests'] ?? 0 }}</div>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="stat-card">
-                <div class="stat-title">APPROVED REQUESTS</div>
-                <div class="stat-value text-success">{{ $stats['approved_requests'] ?? 0 }}</div>
-            </div>
-        </div>
-    </div>
-
-    <div class="row mt-5">
-        <div class="col-md-12">
-            <div class="card border-0 shadow-sm rounded-4">
-                <div class="card-body p-4">
-                    <h5 class="fw-bold mb-4">Quick Bird's Eye View</h5>
-                    <p class="text-muted">Welcome to the Inventory System dashboard. Here you can see a quick summary of the current requests and system status.</p>
-                    
-                    <div class="alert alert-info border-0 rounded-3">
-                        <i class="bi bi-info-circle me-2"></i> No urgent actions required today.
-                    </div>
+            <div class="stat-card employees bg-gradient-employees">
+                <div class="stat-title">
+                    <i class="bi bi-people-fill text-primary"></i> Total Employees
                 </div>
+                <div class="stat-value text-primary">{{ $stats['total_employees'] ?? 0 }}</div>
+                <i class="bi bi-person-badge stat-icon"></i>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card equipment bg-gradient-equipment">
+                <div class="stat-title">
+                    <i class="bi bi-tools text-info"></i> Total Equipment
+                </div>
+                <div class="stat-value text-info">{{ $stats['total_equipment'] ?? 0 }}</div>
+                <i class="bi bi-box-seam stat-icon"></i>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card pending bg-gradient-pending">
+                <div class="stat-title">
+                    <i class="bi bi-hourglass-split text-warning"></i> Pending Requests
+                </div>
+                <div class="stat-value text-warning">{{ $stats['pending_requests'] ?? 0 }}</div>
+                <i class="bi bi-file-earmark-text stat-icon"></i>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card approved bg-gradient-approved">
+                <div class="stat-title">
+                    <i class="bi bi-check-circle-fill text-success"></i> Approved Requests
+                </div>
+                <div class="stat-value text-success">{{ $stats['approved_requests'] ?? 0 }}</div>
+                <i class="bi bi-shield-check stat-icon"></i>
             </div>
         </div>
     </div>

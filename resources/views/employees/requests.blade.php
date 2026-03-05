@@ -14,6 +14,9 @@
                         <th class="border-0">Type</th>
                         <th class="border-0">Reason</th>
                         <th class="border-0">Status</th>
+                        @if(optional(auth()->user()->role)->name !== 'Employee')
+                            <th class="border-0 text-end">Actions</th>
+                        @endif
                     </tr>
                 </thead>
                 <tbody>
@@ -32,10 +35,24 @@
                                 {{ ucfirst($request->status) }}
                             </span>
                         </td>
+                        @if(optional(auth()->user()->role)->name !== 'Employee')
+                            <td class="text-end">
+                                <form action="{{ route('employees.requests.approve', $request->id) }}" method="POST" class="d-inline">
+                                    @csrf
+                                    @method('PUT')
+                                    <button type="submit" class="btn btn-sm btn-success rounded-pill px-3 shadow-sm">Approve</button>
+                                </form>
+                                <form action="{{ route('employees.requests.reject', $request->id) }}" method="POST" class="d-inline">
+                                    @csrf
+                                    @method('PUT')
+                                    <button type="submit" class="btn btn-sm btn-danger rounded-pill px-3 shadow-sm">Reject</button>
+                                </form>
+                            </td>
+                        @endif
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="5" class="text-center py-4 text-muted">No pending requests found.</td>
+                        <td colspan="{{ optional(auth()->user()->role)->name !== 'Employee' ? 6 : 5 }}" class="text-center py-4 text-muted">No pending requests found.</td>
                     </tr>
                     @endforelse
                 </tbody>
